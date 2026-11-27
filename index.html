@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEAUTY STUDIO — Салон красоты</title>
+<meta name="description" content="Салон красоты: стрижки, окрашивание, маникюр и косметология. Запишитесь онлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;
+  --beige:#f7f1ec;
+  --peach:#f9cdbd;
+  --peach-soft:#fce6dd;
+  --black:#000000;
+  --text:#2b2b2b;
+  --muted:#6f6a66;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Montserrat',Roboto,Arial,sans-serif;
+  --ease:all .35s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--white);line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.2;color:var(--black)}
+.container{width:min(1140px,92%);margin-inline:auto}
+section{scroll-margin-top:80px}
+:focus-visible{outline:2px solid var(--black);outline-offset:3px}
+
+/* Buttons */
+.btn{display:inline-block;font-family:var(--sans);font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:.95rem 2rem;border:1px solid transparent;cursor:pointer;transition:var(--ease)}
+.btn-peach{background:var(--peach);color:var(--black)}
+.btn-peach:hover{background:var(--black);color:var(--white);transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.btn-dark{background:var(--black);color:var(--white)}
+.btn-dark:hover{background:var(--peach);color:var(--black);transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.divider{display:block;width:48px;height:1px;background:var(--black);margin:1.4rem 0}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #eee}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:72px}
+.logo{font-family:var(--serif);font-size:1.25rem;letter-spacing:.18em;color:var(--black)}
+.menu{display:flex;align-items:center;gap:2rem}
+.menu a{font-size:.78rem;letter-spacing:.08em;position:relative;padding:.3rem 0}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--black);transition:var(--ease)}
+.menu a:not(.btn):hover::after{width:100%}
+.menu .btn{padding:.7rem 1.4rem}
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;position:relative}
+.burger span,.burger span::before,.burger span::after{content:"";position:absolute;left:9px;width:22px;height:2px;background:var(--black);transition:var(--ease)}
+.burger span{top:19px}
+.burger span::before{left:0;top:-7px}
+.burger span::after{left:0;top:7px}
+
+/* Hero */
+.hero{background:linear-gradient(100deg,var(--beige) 0%,var(--peach-soft) 100%);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:3rem;min-height:640px}
+.hero-text{padding:4rem 0}
+.hero h1{font-size:clamp(2.8rem,6vw,5rem);margin-bottom:1.5rem}
+.hero p{max-width:480px;color:var(--muted);margin-bottom:2.2rem}
+.hero-photo{height:640px;position:relative}
+.hero-photo img{object-position:center top}
+
+/* Collage */
+.collage{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(250px,auto)}
+.tile{position:relative;overflow:hidden;min-height:250px}
+.tile img{transition:transform .8s ease}
+.tile:hover img{transform:scale(1.07)}
+.tile.text{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem 1.6rem;transition:var(--ease)}
+.tile.text:hover{transform:scale(1.02);z-index:2;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.tile.text h3{font-size:1.45rem;margin-bottom:.4rem}
+.tile.text .divider{margin:.9rem auto}
+.tile.text p{font-size:.8rem;line-height:1.65}
+.tile.peach{background:var(--peach)}
+.tile.dark{background:var(--black)}
+.tile.dark h3,.tile.dark p{color:var(--white)}
+.tile.dark .divider{background:var(--white)}
+.tile.light{background:var(--white)}
+
+/* Section titles */
+.section{padding:6rem 0}
+.section-head{text-align:center;max-width:640px;margin:0 auto 3.5rem}
+.section-head h2{font-size:clamp(2rem,4vw,2.9rem)}
+.section-head .divider{margin:1.2rem auto}
+.section-head p{color:var(--muted)}
+
+/* Services */
+.services{background:var(--beige)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.card{background:var(--white);padding:2.5rem 1.8rem;text-align:center;border-bottom:3px solid transparent;transition:var(--ease)}
+.card:hover{transform:translateY(-10px);box-shadow:0 18px 40px rgba(0,0,0,.1);border-color:var(--peach)}
+.icon{width:68px;height:68px;margin:0 auto 1.4rem;border-radius:50%;background:var(--peach-soft);display:grid;place-items:center;transition:var(--ease)}
+.icon svg{width:30px;height:30px;stroke:var(--black);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .icon{background:var(--peach)}
+.card h3{font-size:1.35rem;margin-bottom:.7rem}
+.card p{font-size:.88rem;color:var(--muted)}
+
+/* Masters */
+.masters-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5rem}
+.frame{position:relative;padding:0 0 2rem 2rem}
+.frame::before{content:"";position:absolute;inset:2rem 2rem 0 0;background:var(--peach-soft);z-index:0}
+.frame::after{content:"";position:absolute;inset:0 3rem 3rem 0;border:1px solid var(--peach);z-index:0}
+.frame .photo{position:relative;z-index:1;aspect-ratio:4/5;overflow:hidden}
+.frame .photo img{transition:transform .8s ease}
+.frame:hover .photo img{transform:scale(1.05)}
+.masters-text h2{font-size:clamp(2rem,4vw,3rem)}
+.masters-text p{color:var(--muted);max-width:460px;margin-bottom:1.8rem}
+.stats{display:flex;gap:2.5rem;margin-bottom:2.2rem;flex-wrap:wrap}
+.stats strong{display:block;font-family:var(--serif);font-size:2.2rem;font-weight:500;color:var(--black);line-height:1.1}
+.stats span{font-size:.78rem;color:var(--muted)}
+
+/* Booking */
+.booking{position:relative;padding:6rem 0;background:linear-gradient(rgba(247,241,236,.85),rgba(252,230,221,.9)),url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=70') center/cover}
+.form-box{background:var(--black);color:var(--white);width:min(720px,100%);margin-inline:auto;padding:1.2rem}
+.form-inner{border:1px solid rgba(255,255,255,.5);padding:3.5rem 3rem;text-align:center}
+.form-inner h2{color:var(--white);font-size:clamp(2.2rem,5vw,3.2rem);margin-bottom:1rem}
+.form-inner>p{font-size:.88rem;opacity:.85;max-width:480px;margin:0 auto 2rem}
+form{display:grid;gap:1rem;max-width:460px;margin-inline:auto}
+.field{display:flex;flex-direction:column;text-align:left;gap:.35rem}
+.field label{font-size:.72rem;letter-spacing:.08em;opacity:.85}
+.field input{width:100%;padding:.95rem 1rem;border:1px solid transparent;background:var(--white);font-family:var(--sans);font-size:.9rem;color:var(--black);transition:var(--ease)}
+.field input:focus{outline:none;border-color:var(--peach);box-shadow:0 0 0 3px rgba(249,205,189,.45)}
+form .btn{width:100%;margin-top:.6rem}
+.form-note{min-height:1.4rem;font-size:.85rem;color:var(--peach)}
+
+/* Footer */
+footer{background:#2f2f2f;color:#ddd;padding:4rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+footer .logo{color:var(--white);display:inline-block;margin-bottom:.8rem}
+footer h4{font-family:var(--sans);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--peach);margin-bottom:1rem;font-weight:500}
+footer p,footer li{font-size:.88rem;color:#bbb}
+footer a{transition:var(--ease)}
+footer a:hover{color:var(--peach)}
+.copy{border-top:1px solid rgba(255,255,255,.12);padding-top:1.6rem;text-align:center;font-size:.78rem;color:#999}
+
+/* Responsive */
+@media (max-width:1024px){
+  .collage{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .masters-grid{gap:3rem}
+}
+@media (max-width:820px){
+  .burger{display:block}
+  .menu{position:absolute;top:100%;left:0;right:0;background:var(--white);flex-direction:column;align-items:flex-start;padding:1.5rem 4%;gap:1.1rem;border-bottom:1px solid #eee;display:none}
+  .menu.open{display:flex}
+  .hero-grid{grid-template-columns:1fr;gap:0;min-height:0}
+  .hero-text{padding:3.5rem 0 2.5rem;order:1}
+  .hero-photo{order:2;height:420px;margin-inline:-4%}
+  .masters-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:2rem}
+  .section,.booking{padding:4rem 0}
+  .form-inner{padding:2.5rem 1.4rem}
+}
+@media (max-width:560px){
+  .cards{grid-template-columns:1fr}
+  .collage{grid-auto-rows:minmax(220px,auto)}
+  .tile.text{padding:1.6rem 1rem}
+  .tile.text h3{font-size:1.15rem}
+  .tile.text p{font-size:.72rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">BEAUTY STUDIO</a>
+    <button class="burger" aria-label="Открыть меню" aria-expanded="false" id="burger"><span></span></button>
+    <nav class="menu" id="menu" aria-label="Главное меню">
+      <a href="#home">Главная</a>
+      <a href="#about">О нас</a>
+      <a href="#services">Услуги</a>
+      <a href="#contacts">Контакты</a>
+      <a href="#booking" class="btn btn-peach">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Салон красоты</h1>
+        <p>Наш салон помогает подчеркнуть индивидуальность, предлагая профессиональный уход, современные процедуры и внимательное отношение к каждому гостю.</p>
+        <a href="#about" class="btn btn-dark">Узнать больше</a>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1000&q=80" alt="Девушка с ухоженной кожей лица">
+      </div>
+    </div>
+  </section>
+
+  <section class="collage" aria-label="Наши направления">
+    <article class="tile text peach">
+      <h3>Магия преображения</h3>
+      <span class="divider"></span>
+      <p>Опытные мастера создают гармоничные образы, учитывая ваши пожелания, особенности внешности и актуальные тенденции индустрии красоты.</p>
+    </article>
+    <div class="tile"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=80" alt="Расслабляющий уход в спа" loading="lazy"></div>
+    <article class="tile text dark">
+      <h3>Искусство ухода</h3>
+      <span class="divider"></span>
+      <p>Мы используем качественную косметику и проверенные методики, чтобы процедуры были комфортными, безопасными и приносили заметный результат.</p>
+    </article>
+    <div class="tile"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=80" alt="Уход за лицом" loading="lazy"></div>
+
+    <div class="tile"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80" alt="Кисти для макияжа" loading="lazy"></div>
+    <article class="tile text light">
+      <h3>Салон красоты для вашего преображения</h3>
+      <span class="divider"></span>
+      <p>В салоне доступны стрижки, окрашивание, укладки, маникюр, уходовые программы и услуги для восстановления здоровья волос.</p>
+    </article>
+    <div class="tile"><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=700&q=80" alt="Массаж и уход за руками" loading="lazy"></div>
+    <article class="tile text peach">
+      <h3>Красота каждый день</h3>
+      <span class="divider"></span>
+      <p>Уютная атмосфера, заботливый сервис и удобная запись помогут превратить визит в приятное время для себя.</p>
+    </article>
+  </section>
+
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>Наши услуги</h2>
+        <span class="divider"></span>
+        <p>Выберите подходящую услугу и доверьте свою красоту специалистам, которые ценят качество и естественность.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div>
+          <h3>Стрижка</h3>
+          <p>Модельные и классические стрижки с учётом формы лица и структуры волос.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/></svg></div>
+          <h3>Окрашивание</h3>
+          <p>Бережное окрашивание и сложные техники: от натуральных оттенков до ярких акцентов.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21V10l-2-6h5l1 4h4l1-4h5l-2 6v11"/><path d="M8 14h10"/></svg></div>
+          <h3>Маникюр</h3>
+          <p>Аккуратный маникюр и педикюр с долговременным покрытием и уходом за кожей рук.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.500-7 11-7 11Z"/></svg></div>
+          <h3>Косметология</h3>
+          <p>Чистка, пилинги, увлажнение и омолаживающие программы для здоровой кожи.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container masters-grid">
+      <div class="frame">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="Мастер салона красоты за работой" loading="lazy"></div>
+      </div>
+      <div class="masters-text">
+        <h2>Мастера, которым доверяют ваш образ</h2>
+        <span class="divider"></span>
+        <p>В нашем салоне работают профессионалы с многолетним опытом. Современные процедуры, качественная косметика и бережный подход помогают раскрыть вашу естественную красоту.</p>
+        <div class="stats">
+          <div><strong>12+</strong><span>лет опыта</span></div>
+          <div><strong>8</strong><span>мастеров</span></div>
+          <div><strong>5000+</strong><span>довольных гостей</span></div>
+        </div>
+        <a href="#booking" class="btn btn-dark">Записаться к мастеру</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="container">
+      <div class="form-box">
+        <div class="form-inner">
+          <h2>Ваш стиль</h2>
+          <p>Оставьте имя и телефон — мы свяжемся с вами и подберём удобное время визита.</p>
+          <form id="booking-form" novalidate>
+            <div class="field">
+              <label for="name">Имя</label>
+              <input type="text" id="name" name="name" placeholder="Введите ваше имя" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Телефон</label>
+              <input type="tel" id="phone" name="phone" placeholder="+7 (000) 000-00-00" autocomplete="tel" required>
+            </div>
+            <button type="submit" class="btn btn-peach">Записаться</button>
+            <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacts">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="logo">BEAUTY STUDIO</a>
+        <p>Место, где забота о себе становится приятным ритуалом.</p>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
+          <li><a href="mailto:hello@beautystudio.example">hello@beautystudio.example</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Адрес</h4>
+        <ul>
+          <li>г. Город, ул. Примерная, д. 1</li>
+          <li>Ежедневно с 10:00 до 21:00</li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">Демо-версия сайта &copy; BEAUTY STUDIO</p>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  document.getElementById('booking-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const note = document.getElementById('form-note');
+    const name = e.target.name.value.trim();
+    const phone = e.target.phone.value.trim();
+    if (!name || phone.replace(/\D/g, '').length < 10) {
+      note.textContent = 'Укажите имя и телефон не короче 10 цифр.';
+      return;
+    }
+    note.textContent = 'Спасибо, ' + name + '! Мы скоро свяжемся с вами.';
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
